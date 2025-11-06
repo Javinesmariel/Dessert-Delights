@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Dessert Delights</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dessert Delights</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #ffe6f0 0%, #fce4ec 50%, #f8bbd0 100%);
+    color: #333;
+  }
+
+  header {
+    background-color: #f06292;
+    color: white;
+    padding: 15px 50px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .menu-btn {
+    position: absolute;
+    left: 15px;
+    top: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .logo {
+    position: absolute;
+    top: 8px;
+    left: 55px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    margin-top: 5px;
+  }
+
+  nav {
+    display: none;
+    background: #f8bbd0;
+    padding: 10px;
+    text-align: center;
+  }
+
+  nav a {
+    display: block;
+    color: #880e4f;
+    padding: 10px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    background: #fce4ec;
+    border-radius: 8px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 25px;
+    border-left: 6px solid #f06292;
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: scale(1.02);
+  }
+
+  h2 {
+    color: #ad1457;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    color: #d81b60;
+    margin-bottom: 10px;
+  }
+
+  .tips {
+    background: #fce4ec;
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .abstract-bg {
+    background-image: radial-gradient(circle at 20% 30%, #f48fb1 10%, transparent 40%), 
+                      radial-gradient(circle at 80% 70%, #f8bbd0 10%, transparent 40%);
+    background-size: cover;
+  }
+
+  footer {
+    background: #f06292;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    font-size: 0.95rem;
+  }
+
+  /* Popup Modal Styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0,0,0,0.5);
+    padding: 40px 15px;
+  }
+
+  .modal-content {
+    background: white;
+    margin: auto;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 500px;
+    position: relative;
+    animation: popup 0.3s ease;
+  }
+
+  @keyframes popup {
+    from {transform: scale(0.8); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #f06292;
+  }
+
+  .close-btn:hover {
+    color: #ad1457;
+  }
+
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 1.4rem;
+    }
+    .logo {
+      width: 50px;
+      height: 50px;
+      left: 50px;
+      top: 12px;
+    }
+  }
+</style>
+</head>
+<body class="abstract-bg">
+
+<header>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <img src="https://i.imgur.com/G8ttQ2f.jpeg" alt="Logo" class="logo">
+  <h1>Dessert Delights</h1>
+</header>
+
+<nav id="menu">
+  <a href="#main-dessert">🍰 Main Dessert</a>
+  <a href="#tips">🧂 Tips & Equipment</a>
+  <a href="#contact">📞 Contact Info</a>
+</nav>
+
+<div class="container">
+  <section id="main-dessert">
+    <h2>🍫 Main Dessert</h2>
+    <div class="card" onclick="openModal('brownies')">🍫 1. Brownies</div>
+    <div class="card" onclick="openModal('roll')">🥖 2. Dinner Roll</div>
+    <div class="card" onclick="openModal('swiss')">🍓 3. Swiss Roll</div>
+    <div class="card" onclick="openModal('petit')">🧁 4. Petit Fours</div>
+    <div class="card" onclick="openModal('bento')">🍰 5. Bento Cake</div>
+  </section>
+
+  <section id="tips">
+    <h2>🧂 Tips & Equipment</h2>
+    <div class="tips">
+      <ul>
+        <li>Use room-temperature ingredients for smoother batter.</li>
+        <li>Always preheat your oven before baking.</li>
+        <li>Use silicone spatulas for better mixing control.</li>
+        <li>Invest in a hand mixer or whisk for creamy textures.</li>
+        <li>Keep measuring cups accurate for consistent results.</li>
+        <li>Clean as you go to stay organized and avoid mess.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>📞 Contact Info</h2>
+    <div class="card">
+      <p><strong>Email:</strong> javinesmariel86@gmail.com</p>
+      <p><strong>Phone:</strong> 09071598541</p>
+      <p><strong>Created by:</strong> Javines Mariel</p>
+    </div>
+  </section>
+</div>
+
+<!-- Modals -->
+<div id="brownies" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('brownies')">&times;</span>
+    <h3>🍫 Brownies</h3>
+    <p><strong>Description:</strong> Small, rich, chocolate-flavored square cakes that are moist and chewy.</p>
+    <p><strong>Ingredients:</strong> Butter, sugar, eggs, flour, cocoa powder.</p>
+    <p><strong>Fact:</strong> Great for beginners and need no decoration.</p>
+  </div>
+</div>
+
+<div id="roll" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('roll')">&times;</span>
+    <h3>🥖 Dinner Roll</h3>
+    <p><strong>Description:</strong> Soft, round bread rolls served as side dishes.</p>
+    <p><strong>Ingredients:</strong> Flour, yeast, milk, sugar, butter, eggs.</p>
+    <p><strong>Fact:</strong> Brush with butter after baking to keep soft.</p>
+  </div>
+</div>
+
+<div id="swiss" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('swiss')">&times;</span>
+    <h3>🍓 Swiss Roll</h3>
+    <p><strong>Description:</strong> Fluffy sponge cake rolled with jam or cream filling.</p>
+    <p><strong>Ingredients:</strong> Eggs, sugar, flour, baking powder.</p>
+    <p><strong>Fact:</strong> Despite the name, not from Switzerland!</p>
+  </div>
+</div>
+
+<div id="petit" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('petit')">&times;</span>
+    <h3>🧁 Petit Fours</h3>
+    <p><strong>Description:</strong> Tiny, elegant pastries for parties and events.</p>
+    <p><strong>Types:</strong> Glacé (with fondant) & Sec (dry).</p>
+    <p><strong>Fact:</strong> They test precision and decoration skill.</p>
+  </div>
+</div>
+
+<div id="bento" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('bento')">&times;</span>
+    <h3>🍰 Bento Cake</h3>
+    <p><strong>Description:</strong> Small, cute, single-serving cakes in bento boxes.</p>
+    <p><strong>Ingredients:</strong> Sponge layers, buttercream, and decorations.</p>
+    <p><strong>Fact:</strong> Originated in South Korea and loved for minimal design.</p>
+  </div>
+</div>
+
+<footer>
+  <p>🍰 Created by Javines Mariel | Dessert Delights © 2025</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  var menu = document.getElementById("menu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function openModal(id) {
+  document.getElementById(id).style.display = "block";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function(event) {
+  document.querySelectorAll(".modal").forEach(modal => {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
